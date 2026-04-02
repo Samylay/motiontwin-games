@@ -26,8 +26,8 @@
 
 ### SWF Availability
 
-- [ ] **SWF-01**: For each playable game, a compiled SWF is located or built so Ruffle can load it
-- [ ] **SWF-02**: The build/locate process is documented so SWFs can be regenerated if needed
+- [x] **SWF-01**: For each playable game, a compiled SWF is located or built so Ruffle can load it
+- [x] **SWF-02**: The build/locate process is documented so SWFs can be regenerated if needed
 
 ## v2 Requirements
 
@@ -61,8 +61,8 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | DISC-02 | Phase 1 | Complete |
-| SWF-01 | Phase 1 | Pending |
-| SWF-02 | Phase 1 | Pending |
+| SWF-01 | Phase 1 | Complete |
+| SWF-02 | Phase 1 | Complete |
 | PRTL-01 | Phase 2 | Pending |
 | PRTL-02 | Phase 2 | Pending |
 | PRTL-03 | Phase 2 | Pending |
