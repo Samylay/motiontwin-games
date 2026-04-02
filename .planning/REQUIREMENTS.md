@@ -22,7 +22,7 @@
 ### Game Discovery
 
 - [ ] **DISC-01**: Each game entry shows the game name and a playable/unavailable badge
-- [ ] **DISC-02**: The portal correctly classifies each game as client-side playable or server-dependent (requires audit pass)
+- [x] **DISC-02**: The portal correctly classifies each game as client-side playable or server-dependent (requires audit pass)
 
 ### SWF Availability
 
@@ -60,7 +60,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISC-02 | Phase 1 | Pending |
+| DISC-02 | Phase 1 | Complete |
 | SWF-01 | Phase 1 | Pending |
 | SWF-02 | Phase 1 | Pending |
 | PRTL-01 | Phase 2 | Pending |
