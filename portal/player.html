@@ -113,33 +113,20 @@
 
       // Initialize Ruffle and load game
       try {
-        // Get Ruffle player instance
         if (!window.RufflePlayer) {
           throw new Error('Ruffle player not loaded');
         }
 
-        const player = window.RufflePlayer.newest();
-        if (!player) {
-          throw new Error('Could not create Ruffle player instance');
-        }
+        const ruffle = window.RufflePlayer.newest();
+        const player = ruffle.createPlayer();
 
-        // Load the SWF file
-        player.load({
-          src: game.swfPath
-        });
+        player.style.width = '100%';
+        player.style.height = '100vh';
 
-        // Clear loading message and append player
         container.innerHTML = '';
+        container.appendChild(player);
 
-        // Handle both direct element and container property
-        if (player.element) {
-          container.appendChild(player.element);
-        } else if (player.container) {
-          container.appendChild(player.container);
-        } else {
-          // Fallback: if player is an element itself
-          container.appendChild(player);
-        }
+        player.load({ url: game.swfPath });
 
         console.log("Game loaded successfully: " + game.name + " from " + game.swfPath);
       } catch (e) {
