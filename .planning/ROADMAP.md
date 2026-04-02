@@ -25,7 +25,7 @@
 2. For each playable game, a SWF file exists and is locatable in the portal directory
 3. Build/locate process is documented so SWFs can be regenerated if needed
 
-**Plans:** 2 plans in 2 waves
+**Plans:** 2/2 plans complete
 - [x] 01-01-PLAN.md — Game classification audit (wave 1)
 - [x] 01-02-PLAN.md — SWF inventory and build documentation (wave 2)
 
@@ -55,7 +55,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/2 | Planning done | — |
+| 1. Foundation | 2/2 | Complete    | 2026-04-02 |
 | 2. Portal & Playback | 0/? | Not started | — |
 
 ---
