@@ -127,5 +127,13 @@ None at roadmap stage. Ready for Phase 1 planning.
 
 ---
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260402-iuy | Fix Ruffle API usage in portal/player.html | 2026-04-02 | ae2cc6f5 | [260402-iuy-fix-ruffle-api-usage-in-portal-player-ht](./quick/260402-iuy-fix-ruffle-api-usage-in-portal-player-ht/) |
+
+---
+
 *State initialized: 2026-04-02*
-*Last updated: 2026-04-02*
+*Last updated: 2026-04-02 - Completed quick task 260402-iuy: Fix Ruffle API usage in portal/player.html*
