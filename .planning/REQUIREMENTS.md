@@ -9,14 +9,14 @@
 
 - [ ] **PRTL-01**: User can open the portal as a local HTML file in a browser with no server required
 - [ ] **PRTL-02**: User can see all games listed on one page with name and play status visible at a glance
-- [ ] **PRTL-03**: User can click a game card to launch and play the game
-- [ ] **PRTL-04**: User can see why unavailable games cannot be played (tooltip or label: "requires server")
+- [x] **PRTL-03**: User can click a game card to launch and play the game
+- [x] **PRTL-04**: User can see why unavailable games cannot be played (tooltip or label: "requires server")
 
 ### Playback
 
 - [ ] **PLAY-01**: Ruffle (Flash emulator) is embedded locally so games run without internet or Flash Player
 - [ ] **PLAY-02**: User can play a client-side game in the browser via Ruffle without leaving the portal
-- [ ] **PLAY-03**: Games that need a backend server are shown but blocked with a clear "unavailable" state rather than a broken experience
+- [x] **PLAY-03**: Games that need a backend server are shown but blocked with a clear "unavailable" state rather than a broken experience
 - [ ] **PLAY-04**: User can return to the game list from a game (back navigation works)
 
 ### Game Discovery
@@ -65,12 +65,12 @@
 | SWF-02 | Phase 1 | Complete |
 | PRTL-01 | Phase 2 | Pending |
 | PRTL-02 | Phase 2 | Pending |
-| PRTL-03 | Phase 2 | Pending |
-| PRTL-04 | Phase 2 | Pending |
+| PRTL-03 | Phase 2 | Complete |
+| PRTL-04 | Phase 2 | Complete |
 | DISC-01 | Phase 2 | Pending |
 | PLAY-01 | Phase 2 | Pending |
 | PLAY-02 | Phase 2 | Pending |
-| PLAY-03 | Phase 2 | Pending |
+| PLAY-03 | Phase 2 | Complete |
 | PLAY-04 | Phase 2 | Pending |
 
 **Coverage:**

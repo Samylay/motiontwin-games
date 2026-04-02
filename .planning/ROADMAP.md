@@ -47,8 +47,8 @@
 
 **Plans:** 1/3 plans executed
 - [x] 02-01-PLAN.md — Portal index page with game data and list (wave 1, requires PRTL-01, PRTL-02, DISC-01)
-- [ ] 02-02-PLAN.md — Ruffle embedding and game player page (wave 1, requires PLAY-01, PLAY-02, PLAY-04)
-- [ ] 02-03-PLAN.md — Wiring and styling for complete experience (wave 2, requires PRTL-03, PRTL-04, PLAY-03)
+- [x] 02-02-PLAN.md — Ruffle embedding and game player page (wave 1, requires PLAY-01, PLAY-02, PLAY-04)
+- [x] 02-03-PLAN.md — Wiring and styling for complete experience (wave 2, requires PRTL-03, PRTL-04, PLAY-03)
 
 **Status:** Planning complete, ready for execution
 
