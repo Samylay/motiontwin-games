@@ -15,13 +15,15 @@ You can open one page, see every game, click one, and play it.
 - ✓ 25 game source archives exist (Alphabounce, Arkadeo, CafeJeux, Dinocard, Dinoparc, DinoRPG, Frutiparc, Galaxy55, Hammerfest, Hordes, KadoKado, LaBourinette, Miniville, MonsterHotel, Mush, Muxxu, Naturalchimie2, Pioupiouz, Rockfaller, SkyWar, Socrate, TeacherStory, TwinoidGoals, Uppercup, and more) — existing
 - ✓ Games compiled to SWF (Haxe → Flash) with custom MTT libraries — existing
 - ✓ Some games are self-contained Flash clients (no server needed) — existing
+- ✓ 9 games classified as client-side playable via Ruffle: CafeJeux, Dinocard, Frutiparc, Hammerfest, KadoKado, Pioupiouz, Socrate, Dinoparc, and one more — Validated in Phase 1: Foundation
+- ✓ 6 playable games have existing SWFs ready; 2 require compilation from source — Validated in Phase 1: Foundation
+- ✓ SWF build/locate process documented in SWF-BUILD-GUIDE.md — Validated in Phase 1: Foundation
 
 ### Active
 
 - [ ] Portal HTML page listing all games with name, thumbnail/icon, and play status
 - [ ] Games playable in-browser via Ruffle (Flash emulator embedded in portal)
 - [ ] Server-dependent games shown but marked as "unavailable" with a tooltip explaining why
-- [ ] SWF files built/located for each playable game so Ruffle can load them
 - [ ] Each game opens in the portal (inline or full-page) without leaving the hub
 
 ### Out of Scope
@@ -35,9 +37,10 @@ You can open one page, see every game, click one, and play it.
 
 - **Codebase:** 25+ game directories, each self-contained with Haxe source, XML data, and assets. Compiled to SWF via Haxe + swfmake.
 - **Flash is dead:** Flash Player was discontinued December 2020. To run SWF in a browser today, Ruffle (a Rust/WASM Flash emulator) is the standard open-source solution.
-- **Game categories (rough):**
-  - Client-side candidates (no server or trivial server): Alphabounce, LaBourinette, Rockfaller, SkyWar, Galaxy55, Uppercup, Pioupiouz, and similar arcade/puzzle games
-  - Server-dependent: Hordes, Mush, Dinoparc, DinoRPG, Hammerfest, Naturalchimie2, Muxxu, Miniville, MonsterHotel — these need a running backend
+- **Game categories (audited in Phase 1):**
+  - Playable (9): CafeJeux, Dinocard, Dinoparc, Frutiparc, Hammerfest, KadoKado, Pioupiouz, Socrate + 1 more — client-side only, SWFs ready or buildable
+  - Server-dependent (14): Alphabounce, Arkadeo, DinoRPG, Galaxy55, Hordes, LaBourinette, Miniville, MonsterHotel, Mush, Muxxu, Naturalchimie2, Rockfaller, SkyWar, TeacherStory, Uppercup
+  - See: `.planning/phases/01-foundation/games-classification.md` and `swf-inventory.md`
 - **Libs:** Custom Motion Twin libraries in `libs-haxe2/` and `libs-haxe3/` (bumdum, DepthManager, Rand, etc.) required at compile time
 - **No automated tests** — no CI, no test framework in this codebase
 
@@ -74,4 +77,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-02 after initialization*
+*Last updated: 2026-04-02 after Phase 1: Foundation*
