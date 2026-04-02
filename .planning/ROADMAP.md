@@ -8,7 +8,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation** - Audit games, classify playable vs server-dependent, locate/build SWFs
+- [x] **Phase 1: Foundation** - Audit games, classify playable vs server-dependent, locate/build SWFs
 - [ ] **Phase 2: Portal & Playback** - Build static HTML portal, embed Ruffle, enable game launching
 
 ---
@@ -25,7 +25,11 @@
 2. For each playable game, a SWF file exists and is locatable in the portal directory
 3. Build/locate process is documented so SWFs can be regenerated if needed
 
-**Plans:** TBD
+**Plans:** 2 plans in 2 waves
+- [x] 01-01-PLAN.md — Game classification audit (wave 1)
+- [x] 01-02-PLAN.md — SWF inventory and build documentation (wave 2)
+
+**Status:** Planning complete, ready for execution
 
 ---
 
@@ -51,7 +55,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/? | Not started | — |
+| 1. Foundation | 2/2 | Planning done | — |
 | 2. Portal & Playback | 0/? | Not started | — |
 
 ---
@@ -71,3 +75,4 @@ All v1 requirements mapped. No orphans.
 ---
 
 *Roadmap created: 2026-04-02*
+*Planning phase complete: 2026-04-02*
