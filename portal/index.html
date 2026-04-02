@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion Twin Games Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .game-list {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .description {
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.1em;
+    }
+
+    #games-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .game-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .game-card.playable {
+      cursor: pointer;
+    }
+
+    .game-card.playable:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+      border-color: #667eea;
+    }
+
+    .game-card.unavailable {
+      opacity: 0.8;
+      cursor: not-allowed;
+    }
+
+    .game-name {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge.playable {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .badge.unavailable {
+      background-color: #9e9e9e;
+      color: white;
+    }
+
+    .reason {
+      margin-top: 10px;
+      font-size: 0.85em;
+      color: #666;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8em;
+      }
+
+      #games-container {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-list">
+    <h1>Motion Twin Games</h1>
+    <p class="description">Select a game to play</p>
+    <div id="games-container"></div>
+  </div>
+
+  <script src="data/games.js"></script>
+  <script>
+    // Render games from gamesData
+    const container = document.getElementById('games-container');
+
+    if (window.gamesData && Array.isArray(window.gamesData)) {
+      window.gamesData.forEach(game => {
+        const card = document.createElement('div');
+        card.className = `game-card ${game.playable ? 'playable' : 'unavailable'}`;
+        card.setAttribute('data-game-id', game.name);
+
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'game-name';
+        nameDiv.textContent = game.name;
+
+        const badge = document.createElement('span');
+        badge.className = `badge ${game.playable ? 'playable' : 'unavailable'}`;
+        badge.textContent = game.playable ? 'Playable' : 'Unavailable';
+
+        card.appendChild(nameDiv);
+        card.appendChild(badge);
+
+        if (game.reason && !game.playable) {
+          const reasonDiv = document.createElement('div');
+          reasonDiv.className = 'reason';
+          reasonDiv.textContent = game.reason;
+          card.appendChild(reasonDiv);
+        }
+
+        if (game.playable && game.swfPath) {
+          card.title = `Click to play: ${game.name}`;
+          card.addEventListener('click', () => {
+            // Placeholder for future game launching
+            console.log('Launching game:', game.name, 'SWF:', game.swfPath);
+            alert(`Launching ${game.name}...\n(Game player UI coming in Plan 02)`);
+          });
+        } else if (game.playable && !game.swfPath) {
+          card.title = `${game.name} - SWF compilation pending`;
+          const reasonDiv = document.createElement('div');
+          reasonDiv.className = 'reason';
+          reasonDiv.textContent = game.reason || 'SWF compilation pending';
+          card.appendChild(reasonDiv);
+        } else {
+          card.title = game.reason || 'Server offline';
+        }
+
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
