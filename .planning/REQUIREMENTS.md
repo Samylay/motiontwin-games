@@ -7,21 +7,21 @@
 
 ### Portal
 
-- [ ] **PRTL-01**: User can open the portal as a local HTML file in a browser with no server required
-- [ ] **PRTL-02**: User can see all games listed on one page with name and play status visible at a glance
+- [x] **PRTL-01**: User can open the portal as a local HTML file in a browser with no server required
+- [x] **PRTL-02**: User can see all games listed on one page with name and play status visible at a glance
 - [x] **PRTL-03**: User can click a game card to launch and play the game
 - [x] **PRTL-04**: User can see why unavailable games cannot be played (tooltip or label: "requires server")
 
 ### Playback
 
-- [ ] **PLAY-01**: Ruffle (Flash emulator) is embedded locally so games run without internet or Flash Player
-- [ ] **PLAY-02**: User can play a client-side game in the browser via Ruffle without leaving the portal
+- [x] **PLAY-01**: Ruffle (Flash emulator) is embedded locally so games run without internet or Flash Player
+- [x] **PLAY-02**: User can play a client-side game in the browser via Ruffle without leaving the portal
 - [x] **PLAY-03**: Games that need a backend server are shown but blocked with a clear "unavailable" state rather than a broken experience
-- [ ] **PLAY-04**: User can return to the game list from a game (back navigation works)
+- [x] **PLAY-04**: User can return to the game list from a game (back navigation works)
 
 ### Game Discovery
 
-- [ ] **DISC-01**: Each game entry shows the game name and a playable/unavailable badge
+- [x] **DISC-01**: Each game entry shows the game name and a playable/unavailable badge
 - [x] **DISC-02**: The portal correctly classifies each game as client-side playable or server-dependent (requires audit pass)
 
 ### SWF Availability
@@ -63,15 +63,15 @@
 | DISC-02 | Phase 1 | Complete |
 | SWF-01 | Phase 1 | Complete |
 | SWF-02 | Phase 1 | Complete |
-| PRTL-01 | Phase 2 | Pending |
-| PRTL-02 | Phase 2 | Pending |
+| PRTL-01 | Phase 2 | Complete |
+| PRTL-02 | Phase 2 | Complete |
 | PRTL-03 | Phase 2 | Complete |
 | PRTL-04 | Phase 2 | Complete |
-| DISC-01 | Phase 2 | Pending |
-| PLAY-01 | Phase 2 | Pending |
-| PLAY-02 | Phase 2 | Pending |
+| DISC-01 | Phase 2 | Complete |
+| PLAY-01 | Phase 2 | Complete |
+| PLAY-02 | Phase 2 | Complete |
 | PLAY-03 | Phase 2 | Complete |
-| PLAY-04 | Phase 2 | Pending |
+| PLAY-04 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 12 total

@@ -9,7 +9,7 @@
 ## Phases
 
 - [x] **Phase 1: Foundation** - Audit games, classify playable vs server-dependent, locate/build SWFs
-- [ ] **Phase 2: Portal & Playback** - Build static HTML portal, embed Ruffle, enable game launching
+- [x] **Phase 2: Portal & Playback** - Build static HTML portal, embed Ruffle, enable game launching (completed 2026-04-02)
 
 ---
 
@@ -45,7 +45,7 @@
 4. User can click an unavailable game and see a tooltip or label explaining why (requires server)
 5. User can navigate back to the game list from any game
 
-**Plans:** 1/3 plans executed
+**Plans:** 3/3 plans complete
 - [x] 02-01-PLAN.md — Portal index page with game data and list (wave 1, requires PRTL-01, PRTL-02, DISC-01)
 - [x] 02-02-PLAN.md — Ruffle embedding and game player page (wave 1, requires PLAY-01, PLAY-02, PLAY-04)
 - [x] 02-03-PLAN.md — Wiring and styling for complete experience (wave 2, requires PRTL-03, PRTL-04, PLAY-03)
@@ -59,7 +59,7 @@
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete    | 2026-04-02 |
-| 2. Portal & Playback | 1/3 | In Progress|  |
+| 2. Portal & Playback | 1/3 | Complete    | 2026-04-02 |
 
 ---
 
