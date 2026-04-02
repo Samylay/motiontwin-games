@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Playing Game - Motion Twin Games Portal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    .back-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1000;
+      padding: 10px 15px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: 1px solid white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .back-button:hover {
+      background-color: rgba(0, 0, 0, 0.9);
+    }
+    #game-container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .error-message {
+      color: #ff6b6b;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      text-align: center;
+    }
+    .loading {
+      color: #fff;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <button class="back-button" onclick="window.history.back()">← Back to List</button>
+  <div id="game-container"></div>
+  
+  <script src="data/games.js"></script>
+  <script src="ruffle/ruffle.js"></script>
+  <script>
+    // Get game name from URL query parameter
+    function getGameName() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const gameName = urlParams.get('game');
+      return gameName;
+    }
+
+    function loadGame() {
+      const gameName = getGameName();
+      const container = document.getElementById('game-container');
+      
+      if (!gameName) {
+        container.innerHTML = '<div class="error-message"><h2>Error</h2><p>No game specified. Use ?game=GameName</p></div>';
+        return;
+      }
+
+      // Find game in gamesData
+      if (!window.gamesData || window.gamesData.length === 0) {
+        container.innerHTML = '<div class="error-message"><h2>Error</h2><p>Game data not loaded</p></div>';
+        return;
+      }
+
+      const game = window.gamesData.find(g => g.name === gameName);
+      
+      if (!game) {
+        container.innerHTML = '<div class="error-message"><h2>Game Not Found</h2><p>The game "' + gameName + '" could not be found in the archive.</p></div>';
+        return;
+      }
+
+      if (!game.playable) {
+        container.innerHTML = '<div class="error-message"><h2>Game Unavailable</h2><p>' + game.reason + '</p></div>';
+        return;
+      }
+
+      if (!game.swfPath) {
+        container.innerHTML = '<div class="error-message"><h2>Game Not Available Yet</h2><p>The SWF file for ' + game.name + ' has not been compiled yet.</p></div>';
+        return;
+      }
+
+      // Load game via Ruffle
+      container.innerHTML = '<div class="loading">Loading ' + gameName + '...</div>';
+      
+      try {
+        const player = window.RufflePlayer.newest();
+        player.load({
+          src: game.swfPath
+        });
+        
+        // Clear container and append player
+        container.innerHTML = '';
+        container.appendChild(player.container || document.createElement('div'));
+        
+        console.log("Game loaded successfully: " + gameName);
+      } catch (e) {
+        console.error("Failed to load game:", e);
+        container.innerHTML = '<div class="error-message"><h2>Error Loading Game</h2><p>Failed to load Ruffle or SWF file. Check browser console for details.</p></div>';
+      }
+    }
+
+    // Load game when page is ready
+    document.addEventListener('DOMContentLoaded', loadGame);
+    
+    // Also try to load immediately if DOM is already ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadGame);
+    } else {
+      loadGame();
+    }
+  </script>
+</body>
+</html>
