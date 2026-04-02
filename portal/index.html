@@ -4,15 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Motion Twin Games Portal</title>
+  <link rel="stylesheet" href="style.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     body {
-      font-family: Arial, sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
       padding: 20px;
@@ -126,7 +120,7 @@
 
   <script src="data/games.js"></script>
   <script>
-    // Render games from gamesData
+    // Render games from gamesData with proper linking
     const container = document.getElementById('games-container');
 
     if (window.gamesData && Array.isArray(window.gamesData)) {
@@ -146,28 +140,29 @@
         card.appendChild(nameDiv);
         card.appendChild(badge);
 
-        if (game.reason && !game.playable) {
-          const reasonDiv = document.createElement('div');
-          reasonDiv.className = 'reason';
-          reasonDiv.textContent = game.reason;
-          card.appendChild(reasonDiv);
-        }
-
+        // Handle playable games with SWF
         if (game.playable && game.swfPath) {
           card.title = `Click to play: ${game.name}`;
-          card.addEventListener('click', () => {
-            // Placeholder for future game launching
-            console.log('Launching game:', game.name, 'SWF:', game.swfPath);
-            alert(`Launching ${game.name}...\n(Game player UI coming in Plan 02)`);
-          });
-        } else if (game.playable && !game.swfPath) {
+          card.onclick = () => {
+            window.location.href = 'player.html?game=' + encodeURIComponent(game.name);
+          };
+        }
+        // Handle playable games without SWF (pending compilation)
+        else if (game.playable && !game.swfPath) {
           card.title = `${game.name} - SWF compilation pending`;
           const reasonDiv = document.createElement('div');
           reasonDiv.className = 'reason';
           reasonDiv.textContent = game.reason || 'SWF compilation pending';
           card.appendChild(reasonDiv);
-        } else {
+        }
+        // Handle unavailable games
+        else {
           card.title = game.reason || 'Server offline';
+          card.setAttribute('data-reason', game.reason || 'Requires backend server');
+          const reasonDiv = document.createElement('div');
+          reasonDiv.className = 'reason';
+          reasonDiv.textContent = game.reason || 'Requires backend server';
+          card.appendChild(reasonDiv);
         }
 
         container.appendChild(card);
