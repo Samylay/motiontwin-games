@@ -17,7 +17,17 @@
 
 
 @:native("_TAction")
-@:build(ods.Data.build("data.ods", "actions", "id")) enum TAction { }
+enum TAction {
+	Anecdote; Answer; BestMoreAttention; BestTestTeach; BigClean; BigHardTeach; BigTeach;
+	BonusKill; Buy; ChooseHelper; ChoosePet; Clean; Clean_0; Clean_1; Coffee; Cogitate;
+	CoolTeach; Exam; Exercice; ExtensiveTeach; GoToBoard; Grab; HardTeach; HardTeach_0;
+	HardTeach_1; HBonusReward; HMoreXp; HOpenGift; HRerollHelper; Hypnotism; LangageAid;
+	LifeTransfer; LockedSlot; MathBump; MoreAttention; MoreSlots; OtherBigClean;
+	Pet_Dring; Pet_ElbowHit; Pet_Exclude; Pet_Explication; Pet_Sleep; Pet_ToTheCorner;
+	Projector; Reprimand; Rest; Sacrifice; Seriously; Smite; SRBonusReward; SRMoreXp;
+	SROpenGift; SRRerollHelper; StartLesson; Swap; Teach; TeachingFlick; Test; TestTeach;
+	UseObject; WakeUp; What;
+}
 
 
 typedef Mission = {
@@ -119,7 +129,10 @@ typedef SAttentionData = {
 */
 
 @:native("_SState")
-@:build(ods.Data.build("data.ods", "states", "id")) enum SState { }
+enum SState {
+	Angry; Invisibility; Pet; Speak; Sulk;
+	Asleep; Boredom; BoringGenerator; Inverted; Lol; Slow;
+}
 
 typedef SStateData = {
 	id : SState,

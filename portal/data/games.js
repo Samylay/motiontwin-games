@@ -55,13 +55,93 @@ window.gamesData = [
     reason: null
   },
 
-  // Server-Dependent Games
+  // Arkadeo Mini-Games (Client-side)
   {
-    name: "Arkadeo",
-    playable: false,
-    swfPath: null,
-    reason: "Requires backend server"
+    name: "Arkadeo: Animoz",
+    playable: true,
+    swfPath: "Arkadeo/games/animoz/swf/game.swf",
+    reason: null
   },
+  {
+    name: "Arkadeo: Badabloom",
+    playable: true,
+    swfPath: "Arkadeo/games/badabloom/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Battle Sheep",
+    playable: true,
+    swfPath: "Arkadeo/games/battleSheep/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Brutal Teenage Crisis",
+    playable: true,
+    swfPath: "Arkadeo/games/brutal teenage crisis/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Cataclismo",
+    playable: true,
+    swfPath: "Arkadeo/games/cataclismo/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Charlotte Quest",
+    playable: true,
+    swfPath: "Arkadeo/games/charlotteQuest/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Fafi 360",
+    playable: true,
+    swfPath: "Arkadeo/games/fafi360/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Green Witch",
+    playable: true,
+    swfPath: "Arkadeo/games/greenWitch/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Iceway",
+    playable: true,
+    swfPath: "Arkadeo/games/iceway/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Mel",
+    playable: true,
+    swfPath: "Arkadeo/games/mel/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Overdrive",
+    playable: true,
+    swfPath: "Arkadeo/games/Overdrive/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Pulsar",
+    playable: true,
+    swfPath: "Arkadeo/games/pulsar/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Rock Faller",
+    playable: true,
+    swfPath: "Arkadeo/games/rockFaller/swf/game.swf",
+    reason: null
+  },
+  {
+    name: "Arkadeo: Trigo",
+    playable: true,
+    swfPath: "Arkadeo/games/trigo/swf/game.swf",
+    reason: null
+  },
+
+  // Server-Dependent Games
   {
     name: "DinoRPG",
     playable: false,
@@ -88,9 +168,9 @@ window.gamesData = [
   },
   {
     name: "Miniville",
-    playable: false,
-    swfPath: null,
-    reason: "Requires backend server"
+    playable: true,
+    swfPath: "Miniville/client/swf/client.swf",
+    reason: null
   },
   {
     name: "MonsterHotel",

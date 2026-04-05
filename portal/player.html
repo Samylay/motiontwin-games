@@ -126,7 +126,7 @@
         container.innerHTML = '';
         container.appendChild(player);
 
-        player.load({ url: game.swfPath });
+        player.load({ url: '../' + game.swfPath });
 
         console.log("Game loaded successfully: " + game.name + " from " + game.swfPath);
       } catch (e) {
